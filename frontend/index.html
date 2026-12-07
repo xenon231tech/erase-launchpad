@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erase Launchpad — Launch a token on Gno.land</title>
+<meta name="description" content="Erase Launchpad is a bonding-curve token launcher on Gno.land (Onyx testnet). Launch a token in one click, trade it from the first block. Testnet play money only.">
+<meta property="og:title" content="Erase Launchpad — Launch a token on Gno.land">
+<meta property="og:description" content="Erase Launchpad is a bonding-curve token launcher on Gno.land (Onyx testnet). Launch a token in one click, trade it from the first block. Testnet play money only.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://erase-launchpad-xenon231techs-projects.vercel.app/">
+<meta property="og:image" content="https://erase-launchpad-xenon231techs-projects.vercel.app/assets/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Erase Launchpad — Launch a token on Gno.land">
+<meta name="twitter:description" content="Erase Launchpad is a bonding-curve token launcher on Gno.land (Onyx testnet). Launch a token in one click, trade it from the first block. Testnet play money only.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <!-- ============ SIDEBAR (desktop) / TOP BAR (mobile) ============ -->
+  <aside class="sidebar">
+    <div class="side-top">
+      <a href="#" class="brand" id="brandHome">
+        <span class="brand-tile"><img class="brand-logo" src="assets/logo.png" alt="Erase Launchpad logo" width="40" height="40"></span>
+        <span class="brand-word">Erase <span class="brand-accent">Launchpad</span></span>
+      </a>
+      <nav class="side-nav">
+        <button type="button" class="nav-link active" id="navLaunches">Launches</button>
+        <button type="button" class="nav-link" id="navActivity">Activity</button>
+        <button type="button" class="nav-link" id="navLaunch">Launch a token</button>
+        <button type="button" class="nav-link" id="navHow">How it works</button>
+      </nav>
+    </div>
+    <div class="side-foot">
+      <span class="testnet-badge">Onyx testnet</span>
+      <p class="side-note">Bonding-curve token launcher on Gno.land. Testnet GNOT only — no real value.</p>
+      <p class="platform-fees hidden" id="platformFeesLine">Platform fees: <strong id="platformFeesAmount">—</strong><span id="claimPlatformWrap"> · <button type="button" class="link-btn" id="claimPlatformBtn">Claim platform fees</button></span></p>
+      <p class="side-rpc" id="rpcLabel">RPC: —</p>
+    </div>
+  </aside>
+
+  <!-- ============ CONTENT ============ -->
+  <div class="content">
+    <header class="topbar">
+      <div class="topbar-search">
+        <input type="search" id="searchInput" placeholder="Search name or symbol…" aria-label="Search launches">
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="topLaunchBtn">Launch token</button>
+        <button type="button" class="btn btn-primary btn-sm" id="connectBtn">Connect wallet</button>
+      </div>
+    </header>
+
+    <div class="ticker hidden" id="tickerStrip" aria-label="Top tokens by volume"></div>
+
+    <main class="main">
+      <p class="status-line" id="statusLine">Loading…</p>
+
+      <!-- ============ LAUNCHES VIEW ============ -->
+      <section id="viewLaunches">
+        <div class="hero">
+          <p class="eyebrow">Bonding-curve token launcher · Gno.land</p>
+          <h1>Launch a token<br>in <span class="h1-accent">one click.</span></h1>
+          <p class="hero-sub">Pick a name, pay 0.01 GNOT, and your token is tradable from the
+            first block — priced by a bonding curve, no liquidity pool to seed,
+            no counterparty needed. Every trade costs 1%, split 50/50 between
+            the creator and the platform.</p>
+          <div class="hero-cta">
+            <button type="button" class="btn btn-primary" id="heroLaunchBtn">Launch a token — 0.01 GNOT</button>
+            <button type="button" class="btn btn-outline" id="heroExploreBtn">Explore launches ↓</button>
+          </div>
+          <p class="hero-note">Testnet play money only. Tokens live in the launchpad realm's ledger — they are not transferable coins.</p>
+          <dl class="stats-strip">
+            <div><dt>Tokens launched</dt><dd id="statTokens">—</dd></div>
+            <div><dt>Trades</dt><dd id="statTrades">—</dd></div>
+            <div><dt>Volume</dt><dd id="statVolume" class="money">—</dd></div>
+            <div><dt>Fees collected</dt><dd id="statFees" class="money">—</dd></div>
+          </dl>
+        </div>
+
+        <div class="trending hidden" id="trendingSection">
+          <div class="section-head-row">
+            <h2>Trending Now</h2>
+            <span class="section-note">Top by volume · totals since launch</span>
+          </div>
+          <div class="trending-grid" id="trendingGrid"></div>
+        </div>
+
+        <div class="how-strip">
+          <h2>How it works</h2>
+          <ol class="how-steps">
+            <li><span class="how-num">1</span><strong>Launch</strong><span>Pick a name and symbol, pay 0.01 GNOT. Your token is tradable from the first block.</span></li>
+            <li><span class="how-num">2</span><strong>Trade</strong><span>Every buy pushes the price up, every sell pulls it down — a bonding curve prices each trade, no pool to seed.</span></li>
+            <li><span class="how-num">3</span><strong>Earn</strong><span>Creators earn 0.5% of every trade in their token, claimable any time from the token page.</span></li>
+          </ol>
+        </div>
+
+        <div class="faq-strip">
+          <h2>Frequently asked questions</h2>
+          <div class="faq-list">
+            <details>
+              <summary>What is Erase Launchpad?</summary>
+              <p>A bonding-curve token launcher on Gno.land (Onyx testnet). Anyone can launch a token in one click, and every token is tradable from the first block on a constant-product curve — no liquidity pool to seed, no counterparty needed.</p>
+            </details>
+            <details>
+              <summary>How much does it cost to launch a token?</summary>
+              <p>Exactly 0.01 GNOT — no other launch fees. A new token starts at 0.0300 ugnot with a 30 GNOT market cap and a total supply of 1,000,000,000.</p>
+            </details>
+            <details>
+              <summary>How is the price set?</summary>
+              <p>By the bonding curve: the price is the ratio of the pool&rsquo;s GNOT backing to the token supply. Every buy pushes the price up and every sell pulls it down. The price is the same for everyone at any moment.</p>
+            </details>
+            <details>
+              <summary>How do creators earn?</summary>
+              <p>Every trade costs 1%, split 50/50: 0.5% goes to the token creator and 0.5% to the platform. Creator fees accrue per token and can be claimed any time from the token page.</p>
+            </details>
+            <details>
+              <summary>Is this real money?</summary>
+              <p>No. Erase Launchpad runs on the Gno.land Onyx testnet — all GNOT here is testnet play money with no real value. Tokens live in the launchpad realm&rsquo;s ledger; they are not transferable coins.</p>
+            </details>
+          </div>
+        </div>
+
+        <div class="feed-head">
+          <h2>Live launches</h2>
+          <div class="feed-tools">
+            <select id="sortSelect" aria-label="Sort launches">
+              <option value="newest">Newest first</option>
+              <option value="mcap">Market cap ↓</option>
+              <option value="price">Price ↓</option>
+              <option value="trades">Most traded</option>
+            </select>
+            <button type="button" class="btn btn-ghost btn-sm" id="refreshBtn">Refresh</button>
+          </div>
+        </div>
+        <p class="grid-count" id="gridCount">Loading…</p>
+        <div class="token-grid" id="tokenGrid"></div>
+      </section>
+
+      <!-- ============ ACTIVITY VIEW ============ -->
+      <section id="viewActivity" class="hidden">
+        <div class="section-head">
+          <h2>Activity</h2>
+          <p>Every trade on the launchpad, newest first — real buy and sell events recorded on-chain by the realm.</p>
+        </div>
+        <div class="table-card">
+          <table class="activity-table">
+            <thead><tr><th>Trader</th><th>Token</th><th>Side</th><th>GNOT</th><th>Tokens</th><th>Price</th><th>Block</th></tr></thead>
+            <tbody id="activityBody"></tbody>
+          </table>
+          <p class="table-foot" id="activityFoot"></p>
+        </div>
+      </section>
+
+      <!-- ============ LAUNCH VIEW ============ -->
+      <section id="viewLaunch" class="hidden">
+        <div class="section-head">
+          <h2>Launch a token</h2>
+          <p>One token, one curve. It costs exactly 0.01 GNOT to launch, and the token starts at 0.0300 ugnot with a 30 GNOT market cap. You earn 0.5% of every trade in your token, claimable any time.</p>
+        </div>
+        <form id="launchForm" class="launch-card">
+          <div class="field">
+            <label for="launchName">Token name</label>
+            <input type="text" id="launchName" maxlength="32" placeholder="e.g. Erase Coin" required>
+            <p class="field-hint">1–32 characters.</p>
+          </div>
+          <div class="field">
+            <label for="launchSymbol">Symbol</label>
+            <input type="text" id="launchSymbol" maxlength="8" placeholder="e.g. ERASE" required>
+            <p class="field-hint">1–8 letters or digits, must be unique. Stored uppercased.</p>
+          </div>
+          <div class="field">
+            <label for="launchDescription">Description</label>
+            <textarea id="launchDescription" maxlength="280" rows="3" placeholder="What is this token? Keep it short — 280 characters max."></textarea>
+            <p class="field-hint">Shown on the token card. No | or newlines.</p>
+          </div>
+          <div class="field">
+            <label for="launchImageFile">Token image <span class="field-optional">(optional)</span></label>
+            <input type="file" id="launchImageFile" accept="image/png,image/jpeg,image/webp,image/gif">
+            <p class="field-hint" id="uploadStatus">Upload a square image (PNG, JPG, WebP or GIF, max 4 MB). It is stored on the site and shown on the token card.</p>
+            <div class="image-preview hidden" id="imagePreviewWrap">
+              <img id="launchImagePreview" alt="Token image preview">
+              <button type="button" class="link-btn" id="removeImageBtn">Remove image</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="launchImageUrl">…or paste an image URL <span class="field-optional">(optional)</span></label>
+            <input type="url" id="launchImageUrl" maxlength="500" placeholder="https://…/token.png">
+            <p class="field-hint">https only, ending in .png, .jpg, .jpeg, .webp or .gif — or a Vercel Blob URL. An uploaded image takes priority over this field.</p>
+          </div>
+          <div class="fee-box">
+            <div><span>Launch fee</span><strong>0.01 GNOT</strong></div>
+            <div><span>Total supply</span><strong>1,000,000,000</strong></div>
+            <div><span>Starting price</span><strong>0.0300 ugnot / token</strong></div>
+            <div><span>Trade fee</span><strong>1% · 0.5% to you</strong></div>
+          </div>
+          <p class="form-status" id="launchStatus"></p>
+          <button type="submit" class="btn btn-primary btn-lg" id="launchBtn">Launch token — 0.01 GNOT</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="brand-tile"><img class="brand-logo" src="assets/logo.png" alt="Erase Launchpad logo" width="32" height="32"></span>
+          <span class="brand-word">Erase <span class="brand-accent">Launchpad</span></span>
+        </div>
+        <p>Erase Launchpad runs on the Gno.land Onyx testnet (chain-id onyx-1). Testnet GNOT only — no real value, no promises. Realm: <code>gno.land/r/g1wxpdsh7kt77eg4pm4wc2jx9lm5q5afnx6y053r/erase_launchpad_v2</code></p>
+        <p class="footer-links"><a href="https://latest.testnets.gno.land/r/g1wxpdsh7kt77eg4pm4wc2jx9lm5q5afnx6y053r/erase_launchpad_v2" target="_blank" rel="noopener">View the realm on gnoweb</a></p>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ============ TOKEN DETAIL MODAL ============ -->
+<div class="modal hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailName">
+  <div class="modal-card">
+    <button type="button" class="modal-close" id="detailCloseBtn" aria-label="Close">×</button>
+    <div class="detail-head">
+      <div class="symbol-tile" id="detailTile">?</div>
+      <div>
+        <h3 id="detailName">—</h3>
+        <p class="detail-sub"><span id="detailSymbol">—</span> · Token #<span id="detailId">—</span> · launched at block <span id="detailHeight">—</span></p>
+        <p class="detail-desc" id="detailDescription">—</p>
+        <p class="detail-creator">Creator <code id="detailCreator">—</code></p>
+      </div>
+    </div>
+    <div class="detail-stats">
+      <div><span>Price</span><strong id="detailPrice">—</strong></div>
+      <div><span>Market cap</span><strong id="detailMcap">—</strong></div>
+      <div><span>Pool backing</span><strong id="detailPool">—</strong></div>
+      <div><span>Holders</span><strong id="detailHolders">—</strong></div>
+      <div><span>Trades</span><strong id="detailTrades">—</strong></div>
+      <div><span>Volume</span><strong id="detailVolume">—</strong></div>
+    </div>
+    <div class="detail-chart">
+      <p class="chart-title">Price since launch <span id="detailChange"></span></p>
+      <div id="detailChart" class="chart"></div>
+      <p class="chart-note" id="detailHistoryNote"></p>
+    </div>
+    <div class="trade-box">
+      <div class="trade-col">
+        <h4>Buy</h4>
+        <label class="trade-label" for="buyAmount">You pay (GNOT)</label>
+        <input type="number" id="buyAmount" min="0.001" step="0.001" value="1">
+        <p class="trade-quote" id="buyQuote">Enter an amount to see the quote.</p>
+        <button type="button" class="btn btn-primary" id="buyBtn">Buy</button>
+      </div>
+      <div class="trade-col">
+        <h4>Sell</h4>
+        <label class="trade-label" for="sellAmount">You sell (tokens)</label>
+        <input type="number" id="sellAmount" min="1" step="1" value="1000">
+        <p class="trade-quote" id="sellQuote">Enter an amount to see the quote.</p>
+        <button type="button" class="btn btn-outline" id="sellBtn">Sell</button>
+      </div>
+    </div>
+    <p class="detail-balance">Your balance: <strong id="yourBalance">—</strong> · <span id="claimLine">Creator fees: —</span></p>
+    <div class="detail-actions">
+      <button type="button" class="btn btn-ghost hidden" id="claimBtn">Claim creator fees</button>
+      <button type="button" class="btn btn-ghost" id="copyLinkBtn">Copy token link</button>
+      <p class="form-status" id="detailStatus"></p>
+    </div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
